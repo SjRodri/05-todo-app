@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section class="todoapp">
+        <header class="header">
+            <div class="header-top">
+                <h1>Actividades</h1>
+                <button id="theme-toggle" class="theme-toggle" title="Cambiar tema">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <div class="new-todo-container">
+                <input id="new-todo-input" class="new-todo" placeholder="¿Qué necesita ser hecho?" autofocus >
+            <button id="save-todos" class="save-btn" title="Guardar actividades">
+                <span class="save-icon">💾</span>
+            </button>
+            </div>
+            <div class="todo-options" id="todo-options" style="display: none;">
+                <select id="todo-category" class="todo-category-select">
+                    <option value="personal">Personal</option>
+                    <option value="trabajo">Trabajo</option>
+                    <option value="urgente">Urgente</option>
+                    <option value="otro">Otro</option>
+                </select>
+                <input type="date" id="todo-date" class="todo-date-input" title="Fecha de vencimiento">
+                
+            </div>
+        </header>
+        
+        <!-- This section should be hidden by default and shown when there are todos -->
+        <section class="main">
+            <input id="toggle-all" class="toggle-all" type="checkbox">
+            <label for="toggle-all">Mark all as complete</label>
+            <ul class="todo-list">
+            </ul>
+        </section>
+
+        <!-- This footer should hidden by default and shown when there are todos -->
+        <footer class="footer">
+            <span class="todo-count"><strong id="pending-count">0</strong> pendiente(s)</span>
+            <ul class="filters">
+                <li><a class="filtro selected" href="#/">Todos</a></li>
+                <li><a class="filtro" href="#/active">Pendientes</a></li>
+                <li><a class="filtro" href="#/completed">Completados</a></li>
+            </ul>
+            <div class="category-filters">
+                <span class="category-filters-label">Categoría:</span>
+                <ul class="filters filters-category">
+                    <li><a class="filtro-cat selected" href="#" data-category="all">Todas</a></li>
+                    <li><a class="filtro-cat" href="#" data-category="personal">Personal</a></li>
+                    <li><a class="filtro-cat" href="#" data-category="trabajo">Trabajo</a></li>
+                    <li><a class="filtro-cat" href="#" data-category="urgente">Urgente</a></li>
+                    <li><a class="filtro-cat" href="#" data-category="otro">Otro</a></li>
+                </ul>
+            </div>
+            <button class="clear-completed">Borrar completados</button>
+        </footer>
+    </section>
+
+    <!-- Modal de detalles de la actividad -->
+    <div id="details-modal" class="details-modal hidden" aria-hidden="true">
+        <div class="details-overlay"></div>
+        <div class="details-panel">
+            <div class="details-header">
+                <h3 class="details-title">Detalles de la actividad</h3>
+                <button type="button" class="details-close" id="details-close" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="details-body">
+                <p class="details-row"><strong>Descripción:</strong> <span id="details-description"></span></p>
+                <p class="details-row"><strong>Categoría:</strong> <span id="details-category" class="details-category-badge"></span></p>
+                <p class="details-row"><strong>Estado:</strong> <span id="details-status"></span></p>
+                <p class="details-row"><strong>Fecha de vencimiento:</strong> <span id="details-due"></span></p>
+                <p class="details-row"><strong>Creada:</strong> <span id="details-created"></span></p>
+            </div>
+            <div class="details-actions">
+                <button type="button" class="details-btn details-btn-close" id="details-btn-close">Cerrar</button>
+                <button type="button" class="details-btn details-btn-delete" id="details-btn-delete">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="info">
+        <p>Creado por <a href="https://github.com/SjRodri" target="_blank">SaydRod</a></p>
+        <p>En la clase de <a href="https://www.udemy.com/course/javascript-fernando-herrera/learn/lecture/17133978#overview" target="_blank">Fernando Herrera</a></p>
+    </footer>
+    
+</body>
+</html>
